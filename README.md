@@ -93,12 +93,11 @@ SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software \
 
 ## Layout
 
-- `player/` — the player: `main.cpp` (modes/CLI), `core.*` (UI framework +
+- `src/` — the player: `main.cpp` (modes/CLI), `core.*` (UI framework +
   menus), `skin_*.cpp` (the three skins), `library.*` (folder scan +
   grouping), `tags.*` (ID3/MP4/RIFF tag and art parsing), `playback.*`
-  (decoding + SDL audio).
-- `src/` — vendored single-header libraries: `dr_mp3.h`, `minimp4.h`,
-  `stb_image.h`.
+  (decoding + SDL audio), plus the vendored single-header libraries
+  `dr_mp3.h`, `minimp4.h`, `stb_image.h`.
 - `assets/sounds/` — small demo library used when no folder is given and
   `~/Music` doesn't exist.
 - `CMakeLists.txt` / `build.sh` — build entry points.
