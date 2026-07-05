@@ -3,12 +3,19 @@
 // minimp4/libfaad2 for decoding, stb_image for cover art.
 //
 // Browse the library by Artists / Albums / Songs / Years; the Now Playing
-// screen shows the embedded ID3 cover art. Three skins (cycle with F2 or
-// pick with --skin):
-//   nano    Apple iPod nano look with a working click wheel (default)
-//   winamp  Winamp-classic look: LCD digits, spectrum bars, playlist pane
-//   mini    neutral 320x240 landscape UI for small screens (Raspberry Pi);
-//           add --fullscreen to fill the display
+// screen shows the embedded cover art. Ten skins (cycle with F2 or pick
+// with --skin):
+//   nano     Apple iPod nano look with a working click wheel (default)
+//   classic  Apple iPod Classic: split-screen menu + chrome click wheel
+//   winamp   Winamp-classic look: LCD digits, spectrum bars, playlist pane
+//   foobar   foobar2000: columned playlist, toolbar, status bar
+//   zune     Zune Metro: flat black, oversized lowercase type
+//   cassette animated compact cassette (reels spin, tape winds)
+//   vinyl    turntable: spinning record, tonearm tracks progress
+//   car      90s CD head unit: amber VFD, 7-seg clock, chunky buttons
+//   term     terminal player in the cmus mould, green on black
+//   mini     neutral 320x240 landscape UI for small screens (Raspberry Pi);
+//            add --fullscreen to fill the display
 // ---------------------------------------------------------------------------
 
 #include <SDL3/SDL.h>
@@ -24,7 +31,11 @@
 
 namespace {
 
-const Skin* kSkins[] = {&kSkinNano, &kSkinWinamp, &kSkinMini};
+const Skin* kSkins[] = {&kSkinNano,     &kSkinClassic, &kSkinWinamp,
+                        &kSkinFoobar,   &kSkinZune,    &kSkinCassette,
+                        &kSkinVinyl,    &kSkinCar,     &kSkinTerm,
+                        &kSkinMini};
+constexpr int kNumSkins = (int)(sizeof kSkins / sizeof kSkins[0]);
 
 const Skin* skinByName(const std::string& name) {
     for (const Skin* s : kSkins)
@@ -52,9 +63,9 @@ void handleEvent(SDL_Event& e) {
         case SDL_EVENT_KEY_DOWN:
             if (e.key.key == SDLK_F2) {  // cycle skins
                 int i = 0;
-                for (int k = 0; k < 3; ++k)
+                for (int k = 0; k < kNumSkins; ++k)
                     if (kSkins[k] == g.skin) i = k;
-                applySkin(kSkins[(i + 1) % 3], true);
+                applySkin(kSkins[(i + 1) % kNumSkins], true);
             } else {
                 handleKey(e.key.key);
             }
@@ -160,8 +171,11 @@ int main(int argc, char** argv) {
         else if (a == "--skin" && i + 1 < argc) {
             skin = skinByName(argv[++i]);
             if (!skin) {
-                std::fprintf(stderr, "unknown skin '%s' (nano, winamp, mini)\n",
-                             argv[i]);
+                std::fprintf(stderr, "unknown skin '%s' (", argv[i]);
+                for (int k = 0; k < kNumSkins; ++k)
+                    std::fprintf(stderr, "%s%s", k ? ", " : "",
+                                 kSkins[k]->name);
+                std::fprintf(stderr, ")\n");
                 return 1;
             }
         } else dir = a;

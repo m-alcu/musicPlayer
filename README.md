@@ -29,14 +29,42 @@ builds via CMake:
 
 ## Skins
 
+Ten skins, all cycled live with **F2** or picked with `--skin <name>`:
+
 - **`nano`** (default) — classic Apple iPod nano: portrait body with a
   **working click wheel** (drag the ring to scroll, click MENU / |<< / >>| /
   play-pause / center).
+- **`classic`** — Apple iPod Classic: anodized-gray body, the landscape
+  **split screen** (menu left, cover art / library stats right) and the big
+  chrome-ring click wheel; same wheel interaction as the nano.
 - **`winamp`** — Winamp-classic layout: green LCD digits (blink when
   paused), scrolling title marquee, **live spectrum analyzer** fed from the
   decoded PCM, volume + seek sliders, transport buttons, and a playlist pane
   that doubles as the library browser (shows the play queue on Now Playing;
   `<` in its header goes back).
+- **`foobar`** — foobar2000: Win32 gray chrome, menu bar, toolbar with
+  transport + seekbar + volume, a **columned playlist**
+  (Title | Artist | Album, alternating row tint), and a status bar with the
+  stream format. Single click selects, **double click plays**; Now Playing
+  shows the queue with the current row marked.
+- **`zune`** — Zune Metro: flat black, **oversized lowercase type** that
+  bleeds off the edge, magenta accent, full-bleed square art and a hairline
+  progress bar (tap it to seek, tap the art to pause).
+- **`cassette`** — an animated compact cassette: the **reels spin** while
+  playing and the tape pack winds from the left hub to the right as the
+  track advances; tags go on the paper label. Click the reels for
+  prev/next, the shell for play/pause, the counter strip to seek.
+- **`vinyl`** — a turntable: the record **spins with the cover art as its
+  label**, grooves and sheen included, and the **tonearm tracks progress**
+  from lead-in to run-out (it rests off the platter when idle). Click the
+  platter for play/pause, the brass bar to seek.
+- **`car`** — a 90s CD head unit: **amber VFD** with one big scrolling text
+  line, a 7-segment position clock, tick-strip progress and a row of chunky
+  faceplate buttons (SRC = back, arrows scroll, SEL selects). Shallow and
+  wide, so it suits automotive-ish displays.
+- **`term`** — a terminal player in the cmus mould: green-on-black
+  monospace, `>` cursor, ASCII `[====----]` progress bar and a blinking
+  status line. Tap the bar line to seek.
 - **`mini`** — a neutral, dark **320x240 landscape** UI intended for a
   Raspberry Pi or any small/touch display: single-tap rows and a big-button
   toolbar (vol−, prev, play/pause, next, vol+). For the Pi console run:
@@ -80,7 +108,7 @@ center = select, **MENU** = back, `|<<` / `>>|` = previous / next track,
 | Left / Esc / Backspace | Back (Now Playing: Left/Right seek ±5 s)  |
 | Space                  | Play / pause                              |
 | N / `.` — P / `,`      | Next / previous track                     |
-| F2                     | Cycle skins (nano → winamp → mini)        |
+| F2                     | Cycle through all ten skins               |
 | Q                      | Quit                                      |
 
 ## Headless tests

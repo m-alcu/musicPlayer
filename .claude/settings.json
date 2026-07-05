@@ -42,7 +42,8 @@
       "Bash(./build/mp3player --selftest)",
       "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./build/mp3player --shot /tmp/claude-1000/-home-marti-proy-mp3player/88d48a1b-beb3-484a-a96c-64e6ec3d21ca/scratchpad/final)",
       "Bash(mv player/* src/ && rmdir player && ls src/)",
-      "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./build/mp3player --shot /tmp/claude-1000/-home-marti-proy-mp3player/88d48a1b-beb3-484a-a96c-64e6ec3d21ca/scratchpad/moved)"
+      "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./build/mp3player --shot /tmp/claude-1000/-home-marti-proy-mp3player/88d48a1b-beb3-484a-a96c-64e6ec3d21ca/scratchpad/moved)",
+      "Bash(echo \"=== rc: $?\")"
     ],
     "additionalDirectories": [
       "/home/marti/proy/mp3player/src",

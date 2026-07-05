@@ -11,7 +11,14 @@ add_executable(mp3player
     src/main.cpp
     src/core.cpp
     src/skin_nano.cpp
+    src/skin_classic.cpp
     src/skin_winamp.cpp
+    src/skin_foobar.cpp
+    src/skin_zune.cpp
+    src/skin_cassette.cpp
+    src/skin_vinyl.cpp
+    src/skin_car.cpp
+    src/skin_term.cpp
     src/skin_mini.cpp
     src/library.cpp
     src/tags.cpp

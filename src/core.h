@@ -84,7 +84,8 @@ struct Skin {
     void (*render)(SDL_Renderer* r);
     void (*event)(const SDL_Event& e);
 };
-extern const Skin kSkinNano, kSkinWinamp, kSkinMini;
+extern const Skin kSkinNano, kSkinClassic, kSkinWinamp, kSkinFoobar,
+    kSkinZune, kSkinCassette, kSkinVinyl, kSkinCar, kSkinTerm, kSkinMini;
 
 struct App {
     SDL_Window*   win = nullptr;
